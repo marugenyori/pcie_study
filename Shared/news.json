@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22",
+  "updated": "2026-11-29",
   "items": [
     {
       "id": "supermicro-gen6-petascale",
@@ -24,6 +24,28 @@
       "url": "https://www.phison.com/sc26-phison-unveils-three-next-generation-storage-innovations-for-the-new-compute-era/"
     },
     {
+      "id": "marvell-penguin-cxl",
+      "date": "2026-11-16",
+      "tag": "industry",
+      "title": "Marvell と Penguin Solutions、CXL と光接続でメモリ拡張に協力",
+      "summary": "Marvell と Penguin Solutions は、AI 推論向けのメモリ拡張で協力すると発表しました。Penguin の CXL 拡張カード（CXL は PCIe の上で動くメモリ接続の規格）に Marvell の Structera X を載せ、廃棄するサーバの DDR4 メモリを PCIe 5.0・CXL 2.0 でつないで再利用できるようにするもので、2026年末までに評価と導入が始まる予定です。さらに、Marvell の光接続技術「Photonic Fabric」を使って複数のラックでメモリを共有する仕組みも開発し、2027年後半にサンプル出荷する予定です。",
+      "titleEn": "Marvell and Penguin Solutions collaborate on CXL and photonic memory expansion",
+      "summaryEn": "Marvell and Penguin Solutions announced a collaboration to address data center AI memory. Penguin's SMART CXL add-in cards will use Marvell Structera X controllers to recycle DDR4 modules from decommissioned servers, connecting them through PCIe 5.0 and CXL 2.0, with availability for qualification expected by the end of 2026. The companies are also developing Photonic Fabric-based memory expansion servers for multi-rack memory sharing, expected to sample in the second half of 2027.",
+      "source": "Marvell",
+      "url": "https://www.marvell.com/company/newsroom/marvell-penguin-solutions-data-center-ai-memory-inference.html"
+    },
+    {
+      "id": "panmnesia-intel-cxl",
+      "date": "2026-11-13",
+      "tag": "industry",
+      "title": "Panmnesia と Intel Korea、CXL サーバの実用化で覚書",
+      "summary": "韓国の Panmnesia は Intel Korea と、CXL（PCIe の上で動くメモリ接続の規格）の技術で協力する覚書（MOU）を結びました。Intel の Xeon と Panmnesia の CXL スイッチなどを組み合わせたメモリ拡張の構成について、相互接続の確認から始めて、ラック規模の AI インフラまで段階的に進めます。Panmnesia の「PCIe 6.4-CXL 3.2 Fusion Switch」はすでにシリコン（実際のチップ）ができています。",
+      "titleEn": "Panmnesia and Intel Korea sign MOU to collaborate on CXL",
+      "summaryEn": "Panmnesia has signed an MOU with Intel Korea to collaborate on CXL technology, aiming to bring CXL-based servers into AI data centers. The companies are pursuing a CXL fabric-based memory expansion architecture pairing Intel Xeon platforms with Panmnesia's CXL switch, in phases from interoperability validation to rack-scale AI infrastructure. Panmnesia already has its PCIe 6.4-CXL 3.2 Fusion Switch in silicon.",
+      "source": "Electronics Weekly",
+      "url": "https://www.electronicsweekly.com/news/business/panmesia-and-intel-hook-up-on-cxl-2026-11/"
+    },
+    {
       "id": "smi-sc26-gen6",
       "date": "2026-11-12",
       "tag": "event",
@@ -44,6 +66,17 @@
       "summaryEn": "According to a CXL Consortium blog post, Netlist will demonstrate three CXL memory proof-of-concept designs at the SC26 CXL Pavilion. NVvault-HM uses DRAM as a high-speed cache for NAND-backed capacity, NVvault-PM is persistent memory built on CXL Type 3 over PCIe Gen5, and NVvault-D4 makes existing DDR4 available as expanded host memory.",
       "source": "CXL Consortium ブログ",
       "url": "https://computeexpresslink.org/blog/netlist-to-demonstrate-three-cxl-memory-proof-of-concept-designs-at-the-sc26-cxl-pavilion-4906/"
+    },
+    {
+      "id": "amd-venice-ga",
+      "date": "2026-11-10",
+      "tag": "product",
+      "title": "AMD の PCIe 6.0 対応サーバ CPU「EPYC Venice」が出荷開始",
+      "summary": "AMD の第6世代 EPYC（Zen 6、開発名 Venice）を載せた SP7 ソケットのサーバが、大手メーカーから出荷され始めました。最上位の EPYC 9996 は TSMC の 2nm で作られた 256 コアの CPU で、PCIe 6.0 を128レーン持ち、CXL 3.1 にも対応します。小型の SP8 ソケット向けは2027年前半に出る予定です。",
+      "titleEn": "AMD's PCIe 6.0 EPYC Venice server processors begin shipping",
+      "summaryEn": "Systems with AMD's sixth-generation EPYC (Zen 6, Venice) SP7 processors have begun shipping from major OEMs and ODMs. The top EPYC 9996 has 256 Zen 6c cores built on TSMC's 2nm process, 16 memory channels, and 128 PCIe 6.0 lanes with CXL 3.1. Processors for the smaller SP8 socket will follow in the first half of 2027.",
+      "source": "Techzine",
+      "url": "https://www.techzine.eu/news/devices/145726/amd-bolsters-zen-6-in-epyc-venice-to-handle-ais-stringent-demands/"
     },
     {
       "id": "astera-q3-2026",
