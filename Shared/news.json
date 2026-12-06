@@ -1,6 +1,17 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-06",
   "items": [
+    {
+      "id": "toms-enterprise-ssd-roadmap",
+      "date": "2026-12-04",
+      "tag": "industry",
+      "title": "企業向け SSD のロードマップ：次の 1億 IOPS には PCIe 7.0 が必要",
+      "summary": "Tom's Hardware の解説記事によると、企業向け SSD は PCIe 5.0 から 6.0 への移行が進み、7.0 も計画されています。Micron と Samsung が量産している PCIe 6.0 の SSD は約 28GB/s で、Kioxia はサンプル出荷中、FADU と Phison の PCIe 6.0 コントローラも年末までの出荷・サンプルが見込まれています。次世代のストレージがめざす毎秒1億回の読み書き（100M IOPS、512バイト単位）には、PCIe 7.0 が必要だとしています。",
+      "titleEn": "Enterprise SSD roadmaps examined: the race to 100 million IOPS rests on PCIe 7.0",
+      "summaryEn": "Tom's Hardware reports that enterprise SSDs are moving from PCIe 5.0 to 6.0, with 7.0 planned. PCIe 6.0 drives in production at Micron and Samsung are hitting about 28 GB/s, Kioxia's is sampling, and FADU and Phison expect their PCIe 6.0 controllers by the end of this year. The 100 million IOPS target for next-gen storage was reported for 2027 and still requires PCIe 7.0.",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/ssds/enterprise-ssd-roadmaps-examined-245tb-drives-shipping-now-512tb-dated-for-2027-and-the-race-to-100-million-iops-rests-on-pcie-7-0"
+    },
     {
       "id": "supermicro-gen6-petascale",
       "date": "2026-11-19",
