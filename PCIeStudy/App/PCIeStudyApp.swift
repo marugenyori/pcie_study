@@ -33,6 +33,10 @@ struct PCIeStudyApp: App {
                 .environment(specRAG)
                 .environment(english)
                 .environment(sync)
+                .task {
+                    // 取り込みの途中でやめた動画などの、使われていないファイルを消す
+                    english.removeUnusedFiles()
+                }
                 .onChange(of: progress.stats) {
                     // 学習記録が変わったら、ウィジェットと通知の内容を更新する
                     WidgetCenter.shared.reloadAllTimelines()

@@ -21,6 +21,7 @@ struct StreamEnglishHomeView: View {
     @State private var pickedItem: PhotosPickerItem?
     @State private var showsFileImporter = false
     @State private var isImporting = false
+    @State private var importStatus = ""
     @State private var importError: String?
     @State private var renaming: EnglishClip?
     @State private var newTitle = ""
@@ -40,13 +41,13 @@ struct StreamEnglishHomeView: View {
                 if isImporting {
                     HStack(spacing: 10) {
                         ProgressView()
-                        Text("取り込み中…（iCloud にだけある動画は、ダウンロードの時間もかかります）")
+                        Text(importStatus)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
                 }
             } footer: {
-                Text("iPhone の画面収録や、PC で録画して iCloud Drive・OneDrive などに入れた動画を使えます。「ファイル」からは、同じ名前の字幕ファイル（.srt / .vtt）も一緒に選ぶと、文字起こしの代わりに使います。録画は自分の学習用だけにし、共有やアップロードはしないでください。")
+                Text("iPhone の画面収録や、PC で録画して iCloud Drive・OneDrive などに入れた動画を使えます。取り込むときに 720p に縮めて容量を節約します（「容量の管理」で切り替え）。「ファイル」からは、同じ名前の字幕ファイル（.srt / .vtt）も一緒に選ぶと、文字起こしの代わりに使います。録画は自分の学習用だけにし、共有やアップロードはしないでください。")
             }
 
             Section("公式チャンネルから") {
@@ -92,6 +93,12 @@ struct StreamEnglishHomeView: View {
 
             Section {
                 NavigationLink {
+                    StorageView()
+                } label: {
+                    ToolRow(symbol: "internaldrive", title: "容量の管理",
+                            detail: "動画を小さくする・音声だけ残す・不要なファイルを消す")
+                }
+                NavigationLink {
                     PhraseBookView()
                 } label: {
                     ToolRow(symbol: "text.book.closed", title: "フレーズ帳",
@@ -128,16 +135,24 @@ struct StreamEnglishHomeView: View {
 
     private func importFromPhotos(_ item: PhotosPickerItem) async {
         isImporting = true
+        importStatus = "取り込み中…（iCloud にだけある動画は、ダウンロードの時間もかかります）"
         defer { isImporting = false }
         do {
             guard let movie = try await item.loadTransferable(type: PickedMovie.self) else {
                 importError = "動画を読み込めませんでした。"
                 return
             }
-            _ = await store.addClip(copiedFile: movie.url)
+            _ = await store.addClip(copiedFile: await shrink(movie.url))
         } catch {
             importError = error.localizedDescription
         }
+    }
+
+    /// 設定がオンなら 720p に縮める（10 分の動画で 1〜2 分かかる）
+    private func shrink(_ url: URL) async -> URL {
+        guard VideoShrinker.shrinksOnImport else { return url }
+        importStatus = "容量を節約するため、動画を 720p に縮めています…"
+        return await VideoShrinker.shrinkAfterImport(url)
     }
 
     private static let subtitleExtensions = ["srt", "vtt"]
@@ -146,6 +161,7 @@ struct StreamEnglishHomeView: View {
     /// 動画（と、同じ名前の字幕ファイル .srt / .vtt）を取り込む。字幕があれば文字起こしの代わりに使う
     private func importFromFiles(_ result: Result<[URL], Error>) async {
         isImporting = true
+        importStatus = "取り込み中…（iCloud にだけある動画は、ダウンロードの時間もかかります）"
         defer { isImporting = false }
         do {
             let sources = try result.get()
@@ -168,7 +184,7 @@ struct StreamEnglishHomeView: View {
 
                 let destination = EnglishStore.newFileURL(pathExtension: source.pathExtension)
                 try FileManager.default.copyItem(at: source, to: destination)
-                _ = await store.addClip(copiedFile: destination, title: name,
+                _ = await store.addClip(copiedFile: await shrink(destination), title: name,
                                         lines: (lines?.isEmpty ?? true) ? nil : lines)
             }
         } catch {
