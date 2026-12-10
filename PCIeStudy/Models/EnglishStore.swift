@@ -71,6 +71,8 @@ final class EnglishStore {
     private var deletedPhrases: [UUID: Date]
 
     @ObservationIgnored private let defaults: UserDefaults
+    /// 保存してある動画の一覧を読めたか（読めなかったときに「どれにも使われていない」と判断してファイルを消さないため）
+    @ObservationIgnored private let clipsLoaded: Bool
 
     private enum Keys {
         static let clips = "englishClips"
@@ -81,7 +83,10 @@ final class EnglishStore {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        clips = Self.decode([EnglishClip].self, defaults.data(forKey: Keys.clips)) ?? []
+        let savedClips = defaults.data(forKey: Keys.clips)
+        let decodedClips = Self.decode([EnglishClip].self, savedClips)
+        clips = decodedClips ?? []
+        clipsLoaded = savedClips == nil || decodedClips != nil
         phrases = Self.decode([SavedPhrase].self, defaults.data(forKey: Keys.phrases)) ?? []
         deletedClips = Self.decode([UUID: Date].self, defaults.data(forKey: Keys.deletedClips)) ?? [:]
         deletedPhrases = Self.decode([UUID: Date].self, defaults.data(forKey: Keys.deletedPhrases)) ?? [:]
@@ -170,6 +175,77 @@ final class EnglishStore {
         guard let index = clips.firstIndex(where: { $0.id == id }) else { return }
         clips[index].fileName = url.lastPathComponent
         saveClips()
+    }
+
+    /// 動画ファイルを、小さくしたファイル（720p や音声だけ）に入れ替える。文字起こしなどはそのまま
+    func replaceFile(of id: UUID, with url: URL) {
+        guard let index = clips.firstIndex(where: { $0.id == id }) else {
+            try? FileManager.default.removeItem(at: url)
+            return
+        }
+        let old = clips[index]
+        clips[index].fileName = url.lastPathComponent
+        saveClips()
+        if !old.fileName.isEmpty && old.fileName != url.lastPathComponent {
+            try? FileManager.default.removeItem(at: Self.fileURL(for: old))
+        }
+    }
+
+    /// 動画ファイルだけ消して、文字起こし・訳・曲・フレーズは残す（あとで PC から受け取り直せる）
+    func removeVideoFile(of id: UUID) {
+        guard let index = clips.firstIndex(where: { $0.id == id }) else { return }
+        let old = clips[index]
+        clips[index].fileName = ""
+        saveClips()
+        if !old.fileName.isEmpty {
+            try? FileManager.default.removeItem(at: Self.fileURL(for: old))
+        }
+    }
+
+    /// 動画ファイルの大きさ（バイト。ファイルがないときは 0）
+    static func fileSize(of clip: EnglishClip) -> Int64 {
+        guard !clip.fileName.isEmpty else { return 0 }
+        return VideoShrinker.size(of: fileURL(for: clip))
+    }
+
+    /// どの動画にも使われていないファイル（取り込みの途中でやめたものなど）と、一時ファイルを消す。消した大きさを返す
+    @discardableResult
+    func removeUnusedFiles() -> Int64 {
+        let manager = FileManager.default
+        var removed: Int64 = 0
+        if clipsLoaded {
+            let used = Set(clips.map(\.fileName).filter { !$0.isEmpty })
+            // 取り込みや縮める処理の途中のファイルを消さないよう、10 分以上前のものだけにする
+            let limit = Date().addingTimeInterval(-10 * 60)
+            let keys: [URLResourceKey] = [.fileSizeKey, .contentModificationDateKey]
+            let files = (try? manager.contentsOfDirectory(at: Self.folder, includingPropertiesForKeys: keys)) ?? []
+            for file in files where !used.contains(file.lastPathComponent) {
+                let modified = (try? file.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? .distantPast
+                guard modified < limit else { continue }
+                let size = VideoShrinker.size(of: file)
+                if (try? manager.removeItem(at: file)) != nil { removed += size }
+            }
+        }
+        // 写真からの受け取りや文字起こしの作業ファイルが残っていることがある
+        let temporary = manager.temporaryDirectory
+        for file in (try? manager.contentsOfDirectory(at: temporary, includingPropertiesForKeys: nil)) ?? [] {
+            let size = Self.folderSize(file)
+            if (try? manager.removeItem(at: file)) != nil { removed += size }
+        }
+        return removed
+    }
+
+    /// フォルダ（またはファイル）の合計の大きさ
+    static func folderSize(_ url: URL) -> Int64 {
+        var isFolder: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder) else { return 0 }
+        guard isFolder.boolValue else { return VideoShrinker.size(of: url) }
+        let enumerator = FileManager.default.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey])
+        var total: Int64 = 0
+        while let file = enumerator?.nextObject() as? URL {
+            total += VideoShrinker.size(of: file)
+        }
+        return total
     }
 
     /// 動画を消す（フレーズ帳の項目は残す）
