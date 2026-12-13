@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-13",
   "items": [
+    {
+      "id": "avnet-3nm-pcie7-asic",
+      "date": "2026-12-10",
+      "tag": "product",
+      "title": "PCIe 7.0 の IP を載せた 3nm チップが動作、Keysight の試験装置に",
+      "summary": "Avnet ASIC は、Synopsys の PCIe 7.0 IP（設計済みの回路部品）を組み込んだ TSMC 3nm のカスタムチップを設計し、初めて動かすことに成功しました。1レーンあたり 128 GT/s で、PCIe 6.0 と同じ PAM4（4段階の電圧で2ビットを送る方式）を使って速度を2倍にしています。このチップは Keysight の PCIe 7.0 プロトコル試験装置に組み込まれます。",
+      "titleEn": "3nm ASIC with Synopsys PCIe 7.0 IP brought up for Keysight test tools",
+      "summaryEn": "Avnet ASIC has designed a custom ASIC on TSMC's 3nm process that incorporates PCIe 7.0 IP from Synopsys, and the chip has been successfully brought up for the first time. It supports 128 GT/s per lane, doubling PCIe 6.0 while continuing to use PAM4. The ASIC will be integrated into Keysight's PCIe 7.0 protocol testing tools.",
+      "source": "Electronics For You",
+      "url": "https://electronicsforu.com/news/3nm-asic-integrates-pcie-7-0"
+    },
     {
       "id": "toms-enterprise-ssd-roadmap",
       "date": "2026-12-04",
@@ -228,6 +239,17 @@
       "url": "https://computeexpresslink.org/blog/cxl-consortium-recap-scaling-ai-infrastructure-at-ai-infra-summit-2026-4862/",
       "titleEn": "CXL Consortium shows CXL 3.2 interoperability at AI Infra Summit 2026",
       "summaryEn": "At AI Infra Summit 2026 in Santa Clara, held from September 15 to 17, CXL Consortium members demonstrated memory expansion, memory pooling, and CXL 3.2 interoperability. VIAVI showed a live CXL 3.2 link between its CXL exerciser and a Montage Technology retimer, and Liqid showed pooling of up to 160 terabytes of DDR5 across servers. Panels discussed how memory has become the main constraint when scaling AI inference."
+    },
+    {
+      "id": "serial-cables-atlas3-atlas7",
+      "date": "2026-09-14",
+      "tag": "product",
+      "title": "Serial Cables、PCIe 6.0 ホストカードを拡充し PCIe 7.0 版も予告",
+      "summary": "Serial Cables は、Broadcom の PCIe 6.0 スイッチ「Atlas3」を使ったホストカード（PC やサーバに挿して外部の機器をつなぐ拡張カード）を CDFP・MCIO・OSFP-XD などのコネクタ向けにそろえ、2026年10月から順に出荷すると発表しました。Microchip のスイッチを使った 160 レーンの開発ボード「Javelin」も出します。さらに、Broadcom の次の PCIe 7.0 スイッチ「Atlas7」を使うホストカードを2027年4〜6月期に出す目標も示しました。",
+      "titleEn": "Serial Cables broadens PCIe 6.0 host cards and charts a path to PCIe 7.0",
+      "summaryEn": "Serial Cables announced a roadmap of PCIe 6.0 host cards built on Broadcom Atlas3 switch silicon, with CDFP, MCIO and OSFP-XD connectivity, shipping beginning in October 2026, plus a 160-lane Javelin development board with Microchip silicon. It also previewed a PCIe 7.0 host card based on Broadcom's upcoming Atlas7 switch, targeted for Q2 2027.",
+      "source": "Serial Cables（EIN Presswire）",
+      "url": "https://lifestyle.middletownlifemagazine.com/story/685917/serial-cables-broadens-pcie-6-0-host-cards-charts-path-to-7-0/"
     },
     {
       "id": "marvell-cxl-vera",
