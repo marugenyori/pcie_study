@@ -1,6 +1,28 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "id": "phison-pqc-controllers",
+      "date": "2026-12-20",
+      "tag": "product",
+      "title": "Phison、耐量子暗号を組み込んだ SSD コントローラを発表",
+      "summary": "Phison は、耐量子暗号（量子コンピュータでも破られにくい暗号）の ML-KEM-1024 と ML-DSA-87 を組み込んだ SSD コントローラを発表しました。対象は PCIe 6.0 の企業向け PS5303-X3（連続読み出し最大 28GB/s、最大 2PB）と、PCIe 5.0 の PS5028-E28・PS5037-E37T です。ML-DSA はファームウェア（SSD を動かすソフト）の署名確認に使われますが、保存データがすべて自動で耐量子暗号化されるわけではありません。",
+      "titleEn": "Phison unveils SSD controllers with integrated post-quantum cryptography",
+      "summaryEn": "Phison unveiled SSD controllers with integrated post-quantum cryptography, using ML-KEM-1024 for key establishment and ML-DSA-87 for signatures such as firmware verification. They include the enterprise PCIe 6.0 PS5303-X3, rated at up to 28,000 MB/s and 2 PB, and the PCIe 5.0 PS5028-E28 and PS5037-E37T. The implementation does not mean that all data stored on an SSD is automatically encrypted in a quantum-resistant manner.",
+      "source": "igor'sLAB",
+      "url": "https://www.igorslab.de/en/phison-post-quantum-cryptography-ssds-pcie-6-0-28-gb-s-2-petabytes/"
+    },
+    {
+      "id": "toms-cxl-state-2026",
+      "date": "2026-12-15",
+      "tag": "industry",
+      "title": "2026年の CXL の現状：仕様は 4.0、製品は 2.0 まで",
+      "summary": "Tom's Hardware の年末の解説記事によると、CXL（PCIe の上で動くメモリ接続の規格）の仕様は 4.0 まで進んだ一方、試験を通った製品は 2.0 までにとどまっています。メモリを増やす「拡張」の製品はすでに実用化されていて、Meta は CXL 2.0 のメモリ拡張チップ「Vistara」を数百万台のサーバに入れたと説明しています。複数のサーバでメモリを分け合う「プール」は限られた導入にとどまり、「共有」はまだ実験段階です。",
+      "titleEn": "The CXL state of play in 2026: spec at 4.0, tested products at 2.0",
+      "summaryEn": "Tom's Hardware reports that the CXL spec reached 4.0 last year, but tested products still stop at 2.0. Expansion-based solutions are already in production, and Meta says its Vistara CXL 2.0 memory-expander ASIC is deployed among millions of servers in its fleet. Memory pooling is in limited release, and sharing is still experimental.",
+      "source": "Tom's Hardware",
+      "url": "https://www.tomshardware.com/pc-components/dram/the-cxl-state-of-play-in-2026-ddr4-returns-to-servers-no-certified-switches-yet-and-memory-pooling-limited-to-one-confirmed-deployment"
+    },
     {
       "id": "avnet-3nm-pcie7-asic",
       "date": "2026-12-10",
